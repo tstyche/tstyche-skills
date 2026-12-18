@@ -19,7 +19,7 @@ Use this file when a TSTyche run is selecting the wrong files, the wrong TypeScr
 ## Targets
 
 - TSTyche supports `>=5.4`, exact patches (`5.8.2`), minor series (`5.8`), distribution tags (`beta`, `latest`, `next`, `rc`), OR-separated selectors (`5.8 || 6.0`), and minor-version ranges (`>=5.4 <5.6`).
-- The supported upper bound is currently `6.0`. Open-ended ranges stop there. Once a new TypeScript minor is released, update the matrix and run `tstyche --update` to refresh the registry metadata.
+- Open-ended ranges resolve up to the `latest` tag on npm. Once a new TypeScript minor is released, run `tstyche --update` to refresh the cached registry metadata so the range picks it up.
 - `--target` narrows the run to a single version. Use it to bisect a matrix failure before changing `tstyche.json`.
 - A wrong target yields a `select:error`, not an assertion failure. Read the error message — it lists the parsed selector and which versions satisfied it.
 

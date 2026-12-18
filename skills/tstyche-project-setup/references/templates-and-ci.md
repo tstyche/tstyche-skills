@@ -12,7 +12,7 @@ For deterministic generation, stable test names, edge-input validation, and the 
 
 - Run a focused single target for pull-request diagnosis.
 - Run the supported minimum and relevant latest TypeScript versions, or a range when the package promises compatibility across minor releases.
-- Add a scheduled prerelease run for early warnings only when `tstyche --list` shows that the prerelease target is supported. TypeScript 7 prerelease tags are currently unsupported.
+- Add a scheduled `typescript@next` run for early warnings when maintaining a public type API.
 - Cache the TSTyche TypeScript store only when the cache key includes the target/platform inputs; use a writable explicit store path in constrained runners.
 - Keep `checkSuppressedErrors`, `rejectAnyType`, and `rejectNeverType` enabled unless the exception is deliberate and documented.
 

@@ -12,7 +12,7 @@ Options are `--config`, `--failFast`, `--fetch`, `--help`, `--list`, `--listFile
 
 ## Targets
 
-Use an exact patch (`5.8.2`), minor series (`5.8`), distribution tag (`beta`, `latest`, `next`, `rc`), OR-separated selectors, or a minor-version range (`>=5.6`, `>=5.4 <5.6`). TSTyche supports TypeScript `>=5.4`, but TypeScript 7 is not currently supported; open-ended ranges have the same implicit upper bound as the supported store, currently `6.0`. Use `--target` with one version while diagnosing a range failure.
+Use an exact patch (`5.8.2`), minor series (`5.8`), distribution tag (`beta`, `latest`, `next`, `rc`), OR-separated selectors, or a minor-version range (`>=5.6`, `>=5.4 <5.6`). TSTyche supports TypeScript `>=5.4`, and open-ended ranges resolve up to the `latest` tag on npm. Use `--target` with one version while diagnosing a range failure.
 
 For changed built-in declarations, gate only the affected assertions with `// @tstyche if { target: ... }`. In CI, a range tests each supported minor series and newly released versions; this is slower than local single-version runs.
 

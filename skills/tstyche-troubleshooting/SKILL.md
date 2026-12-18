@@ -18,14 +18,14 @@ Use this skill when a TSTyche run, fixture, embedded integration, runner, or env
 ## Non-obvious failure modes
 
 - A symmetric matcher (`toBe`) fails when the user wanted an assignability matcher (`toBeAssignableFrom`, `toBeAssignableTo`). Choose the direction before changing the assertion.
-- `rejectAnyType` or `rejectNeverType` silently blocks deliberate tests of `any` or `never`. The failure looks like an inverted matcher; the cause is the protection mask. Disable it intentionally rather than working around it.
+- `rejectAnyType` and `rejectNeverType` fail with an explicit error when an argument's type is inferred as `any` or `never` (for example, `The argument cannot be of the 'any' type`). Pass `any` or `never` as an explicit type argument when the check is deliberate, or disable the option intentionally rather than working around it.
 - A negative assertion passes accidentally because the source type was widened. Switch from `expect(expr)` to `expect<Type>()` to lock the input.
 - `// @tstyche if` placed below the assertion rather than above it is ordinary comment text; the gate never fires. Place the directive at the smallest scope that still covers the assert.
 - `@ts-expect-error` is matched by `checkSuppressedErrors`. A missing error is reported; an unrelated error inside the same span is also reported. Use `...` in the message and append `!` for deliberate exceptions.
 - `Runner.run` resolves on dispatch, not on pass/fail. A failing test does not reject unless the host waits for events. Use `Cli.run` or `tstyche/tag` when an exit-code contract is required.
 - A watcher can keep the process alive after the host test completes. Always pass a cancellation token or call the runner's cancel path on host teardown.
 - `TSTYCHE_STORE_PATH` is normalized to an absolute path; a relative store path in CI can be silently resolved against the runner's working directory and collide with concurrent fixtures.
-- Target drift: a `>=5.4` selector stops at the supported upper bound, currently `6.0`. If a new TypeScript minor is released, the matrix won't include it until the matrix is updated and TSTyche learns it via `--update`.
+- Target drift: an open-ended `>=5.4` selector resolves up to the `latest` tag on npm. If a new TypeScript minor is released, a cached store will not include it until TSTyche refreshes registry metadata via `--update`.
 
 ## Read as needed
 

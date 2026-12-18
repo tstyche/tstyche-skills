@@ -11,8 +11,8 @@ Use this file when a `.tst.*` assertion is failing, the matcher direction looks 
 
 ## Reduced surface failures
 
-- `rejectAnyType` (default `true`) and `rejectNeverType` (default `true`) reject inferred `any` and `never`. An expression call that infers `any` will fail even when the literal source is fine. Disable the protection intentionally rather than recasting.
-- Explicit `any` or `never` targets remain valid when the test is deliberate; the inference guard is for the source side, not the target side.
+- `rejectAnyType` (default `true`) and `rejectNeverType` (default `true`) reject arguments whose type is inferred as `any` or `never`, reporting an explicit error. Pass `any` or `never` as an explicit type argument when the check is intentional, or disable the option deliberately rather than recasting.
+- Explicit `any` or `never` type arguments remain valid when the test is deliberate; the guard rejects inferred `any`/`never` arguments.
 - `.type` is required before any matcher. A bare `expect<T>().toBe<U>()` is invalid; the matcher chain does not interpret a bare matcher.
 
 ## Ability matchers
