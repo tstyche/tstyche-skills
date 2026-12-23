@@ -36,7 +36,6 @@ Use this file when a TSTyche run is selecting the wrong files, the wrong TypeScr
 - Command-line values override file values. Unspecified values use defaults.
 - `target` is a string in the JSON schema and `Array<string>` in the source declarations. Follow the schema for user-authored JSON and the declarations for programmatic `ConfigFileOptions`.
 - Add `"$schema": "./node_modules/tstyche/schemas/config.json"` for editor validation. The local schema is the source of truth; the website is the live reference.
-- Removed options still in older projects: `rootPath` and the old `ignore` TSConfig mode. They are not valid; remove rather than migrate by hand.
 
 ## Common failure patterns
 

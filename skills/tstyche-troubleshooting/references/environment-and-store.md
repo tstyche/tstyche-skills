@@ -17,7 +17,7 @@ Use this file when a TSTyche run is fetching the wrong TypeScript version, hangi
 
 ## Fetch behavior
 
-- `TSTYCHE_FETCH_TIMEOUT` (default `30` seconds) is the numeric seconds before a fetch gives up. `TSTYCHE_TIMEOUT` is the legacy alias and is used only when `TSTYCHE_FETCH_TIMEOUT` is unset.
+- `TSTYCHE_FETCH_TIMEOUT` (default `60`; or `180`, when in continuous integration environments) is the numeric seconds before a fetch gives up.
 - `TSTYCHE_FETCH_RETRIES` (default `2`) is the numeric retry count on transient fetch errors.
 - Values are not validated by TSTyche: booleans are true for any non-empty value, numbers use numeric parsing. An explicitly empty boolean override resolves to `false` and still suppresses its fallback.
 
@@ -34,7 +34,7 @@ Use this file when a TSTyche run is fetching the wrong TypeScript version, hangi
 
 ## TypeScript module selection
 
-- `TSTYCHE_TYPESCRIPT_MODULE` selects the active TypeScript implementation as a module or path specifier. The project-local TypeScript is the default; this variable is the escape hatch.
+- `TSTYCHE_TYPESCRIPT_SPECIFIER` selects the active TypeScript implementation as a module or path specifier. The project-local TypeScript is the default; this variable is the escape hatch.
 - Use it when the project pins a TypeScript fork, monorepo path, or a vendored copy. Verify the resolution with `--showConfig`.
 
 ## Output controls
@@ -47,4 +47,4 @@ Use this file when a TSTyche run is fetching the wrong TypeScript version, hangi
 - A test environment inherits `TSTYCHE_NO_COLOR=""` from a parent shell init file. The explicit-empty form enables color and suppresses the `NO_COLOR` fallback; unset it when the fallback should apply.
 - A CI image caches the store but the cache key omits the target. The store then contains versions that no longer match the matrix; bump the cache key on every matrix change.
 - A test that asserts on color output never holds in CI when `TSTYCHE_NO_COLOR=1` is inherited. Assert on the textual output, not its color codes.
-- A watcher dies when `TSTYCHE_TYPESCRIPT_MODULE` points at a path that no longer exists. Re-run `--showConfig` after rotating the module path.
+- A watcher dies when `TSTYCHE_TYPESCRIPT_SPECIFIER` points at a path that no longer exists. Re-run `--showConfig` after rotating the module path.

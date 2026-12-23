@@ -30,7 +30,7 @@ Cache the store only on the scheduled and push runs. Pull-request runs should re
 
 ## Cache key
 
-- Inputs: `runner.os` + `tstyche-version` + `target-glob`. Re-key the cache whenever any of those change.
+- Inputs: `runner.os` + `tstyche-version` + `target-spec`. Re-key the cache whenever any of those change.
 - Path: a writable `TSTYCHE_STORE_PATH` rooted at the runner workspace, not at `~/.cache`. Some runners mount `~` read-only.
 - Restore keys: a partial match against the previous successful key. Acceptable when the partial restore misses recent additions.
 - When rebuilding a custom CI container image that pre-populates the store, run `tstyche --prune` to clear the previous store, then run `tstyche --fetch --target '<required targets>'` with the same `TSTYCHE_STORE_PATH`. Pruning deletes the entire store, including fetched compilers and metadata, and exits; fetch must be a separate command. Verify a type-test run against the required targets before publishing the image.

@@ -5,7 +5,7 @@ Use this file when a `.tst.*` assertion is failing, the matcher direction looks 
 ## Matcher direction
 
 - `toBe` tests structural equality, including inference markers like `NoInfer`. It is not a substitute for assignability.
-- `toBeAssignableFrom(source)` succeeds when `source` is assignable to the `expect<S>()` input. Put the public contract as `<S>` and the candidate as the argument.
+- `toBeAssignableFrom(target)` succeeds when `target` is assignable to the `expect<S>()` input. Put the public contract as `<S>` and the candidate as the argument.
 - `toBeAssignableTo(target)` succeeds when the `expect<S>()` input is assignable to `target`. Use this when the asserted value is the candidate and the contract type is the question.
 - Swap the matcher before swapping the assertion. Rewrite `expect<T>().type.toBeAssignableFrom(value)` as `expect(value).type.toBeAssignableTo<T>()` only when that is the clearer direction.
 
@@ -21,7 +21,7 @@ Use this file when a `.tst.*` assertion is failing, the matcher direction looks 
 - `toBeApplicable` checks a decorator applied to a class or class member. Standard decorator examples use `DecoratorContext` without `experimentalDecorators`; enable legacy decorator options only when the library under test uses legacy decorators.
 - `toBeCallableWith` and `toBeConstructableWith` accept argument lists as runtime expressions. The expression is analyzed but not executed; runtime setup belongs in a unit test.
 - `toBeInstantiableWith` receives a single tuple of generic arguments. `_` is `never` and fills required generics.
-- `toHaveProperty` checks property key existence with `string | number | symbol`. It does not validate the property's type; pair with a `toBe` on the resulting type if the type matters.
+- `toHaveProperty` checks only whether a property key exists (`string | number | symbol`). Use it for an existence-only check; to assert a type, use `toBe` directly—there is no need to pair the matchers.
 - `toRaiseError` is deprecated. Keep it only for compatibility or migration work; the ability matcher that expresses the intended invalid operation is the preferred form.
 
 ## Directive scope
