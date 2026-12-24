@@ -11,7 +11,7 @@ Use the live explanation at https://tstyche.org/explanations/type-inference and 
 
 ## Version matrix
 
-TSTyche supports TypeScript `>=5.4` and accepts exact versions, minor-series selectors, distribution tags, and ranges such as `>=5.6` or `>=5.4 <5.6`. TypeScript 7 is not currently supported, so open-ended ranges stop at the current supported upper bound (`6.0`). Use `--target` for local diagnosis and a range in CI when compatibility is part of the package contract.
+TSTyche supports TypeScript `>=5.4` and accepts exact versions, minor-series selectors, distribution tags, and ranges such as `>=5.6` or `>=5.4 <5.6`. Open-ended ranges resolve up to the `latest` tag on npm. Use `--target` for local diagnosis and a range in CI when compatibility is part of the package contract.
 
 When compiler behavior or library declarations differ, put the smallest `// @tstyche if { target: ... }` around the affected assertion. Keep both branches meaningful and avoid skipping an entire file when only one declaration changed.
 
