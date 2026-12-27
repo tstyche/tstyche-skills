@@ -12,7 +12,7 @@ Use this file when an embedded TSTyche integration rejects, exits unexpectedly, 
 ## Cancellation
 
 - `Runner.run(files, cancellationToken)` accepts a `CancellationToken`. Without a token, the runner cannot be cancelled mid-flight.
-- Pass TSTyche's `CancellationToken` to `Runner.run` and call `token.cancel(CancellationReason.WatchClose)` during host teardown. The token is not an `AbortSignal`.
+- Pass TSTyche's `CancellationToken` to `Runner.run` and call `token.cancel(CancellationReason.Shutdown)` during host teardown. The token is not an `AbortSignal`.
 - `tstyche/tag` does not accept a cancellation signal. Use `Cli.run(args, cancellationToken)` or `Runner.run(files, cancellationToken)` when the host needs cancellation.
 
 ## Watcher leakage

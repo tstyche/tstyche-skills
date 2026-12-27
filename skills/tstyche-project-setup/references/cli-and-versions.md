@@ -6,7 +6,7 @@ The live references are https://tstyche.org/reference/command-line and https://t
 
 Without arguments, the CLI runs files matched by `testFileMatch`. Positional search strings select matching relative paths. Use `--listFiles` to verify selection and `--showConfig` to verify the resolved config.
 
-Options are `--config`, `--failFast`, `--fetch`, `--help`, `--list`, `--listFiles`, `--only`, `--prune`, `--quiet`, `--reporters`, `--root`, `--showConfig`, `--skip`, `--target`, `--tsconfig`, `--update`, `--verbose`, `--version`, and `--watch`.
+Options are `--checkDeclarationFiles`, `--checkSuppressedErrors`, `--config`, `--failFast`, `--fetch`, `--help`, `--list`, `--listFiles`, `--only`, `--prune`, `--quiet`, `--reporters`, `--root`, `--showConfig`, `--skip`, `--target`, `--tsconfig`, `--update`, `--verbose`, `--version`, and `--watch`.
 
 `--reporters` is a comma-separated list of `dot`, `list`, `summary`, package names, or local module paths. Boolean options accept omitted/`true`/`false` forms. `--fetch` requires or uses a target selection; `--update` refreshes TypeScript registry metadata; `--prune` removes cached versions.
 
